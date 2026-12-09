@@ -192,7 +192,8 @@ def _pin_kwargs(ctap, ui: _Ui, permission, client_data_hash: bytes) -> dict:
     if not ctap.info.options.get("clientPin"):
         raise KeyGateError("the key wants user verification but has no PIN set (set one with `ykman fido access change-pin`)")
     ui._end_spin()
-    pin = getpass.getpass("│ FIDO2 PIN: " if ui.fancy else "FIDO2 PIN: ")
+    ask = getattr(ui, "ask_pin", None)  # the terminal UI supplies its own prompt
+    pin = ask() if ask else getpass.getpass("│ FIDO2 PIN: " if ui.fancy else "FIDO2 PIN: ")
     cp = ClientPin(ctap)
     token = cp.get_pin_token(pin, permission, RP_ID)
     return {"pin_uv_param": cp.protocol.authenticate(token, client_data_hash), "pin_uv_protocol": cp.protocol.VERSION}
