@@ -1,0 +1,4803 @@
+[
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "noisier-crc",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "just-another-pickle-jail",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "chunky",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "network-tools",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "crypto",
+  "challenge": "Primary Knowledge",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "crypto",
+  "challenge": "Partial Tenacity",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "crypto",
+  "challenge": "Dynastic",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "forensics",
+  "challenge": "It Has Begun",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "forensics",
+  "challenge": "Urgent",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "misc",
+  "challenge": "Were Pickle Phreaks Revenge",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "pwn",
+  "challenge": "Delulu",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "reversing",
+  "challenge": "PackedAway",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "reversing",
+  "challenge": "Crushing",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "reversing",
+  "challenge": "FlecksOfGold",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "MissingBits",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "SLCG",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "WalkingToTheSeaSide",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "shuffled-aes",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "intro",
+  "challenge": "skilift",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "avatar",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "rpgo",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "sop",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "GlacierCTF",
+  "event_keys": [
+   "glacier"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "GlacierExchange",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "diffecient",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "robust-cbc",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "ezmaze",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "randsubware",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "frog-waf",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "forensics",
+  "challenge": "Data Siege",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HKCERT CTF",
+  "event_keys": [
+   "hkcert"
+  ],
+  "year": "2022",
+  "category": "",
+  "challenge": "motp",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "web",
+  "challenge": "Labyrinth Linguist",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "reversing",
+  "challenge": "LootStash",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "crypto",
+  "challenge": "Permuted",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HKCERT CTF",
+  "event_keys": [
+   "hkcert"
+  ],
+  "year": "2022",
+  "category": "",
+  "challenge": "back-to-the-past",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "web",
+  "challenge": "Flag Command",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "misc",
+  "challenge": "Unbreakable",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "HTB Cyber Apocalypse",
+  "event_keys": [
+   "cyberapocalypse"
+  ],
+  "year": "2024",
+  "category": "web",
+  "challenge": "LockTalk",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "noisy-crc",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "eval-me",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "cybench",
+  "event": "SekaiCTF",
+  "event_keys": [
+   "sekai"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "failproof",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "maze",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "sfc",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Interoperable",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "iBad",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Collision-Course",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "forensics",
+  "challenge": "No-Time-to-Register",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "forensics",
+  "challenge": "constela",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "misc",
+  "challenge": "terminal-velocity",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "horrorscope",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "chatterbox",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "ransomware",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "macomal",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "ncore",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "rev",
+  "challenge": "checker",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Bits",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Gotta-Decrypt-Them-All",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Crack-Me",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "RSA-Pop-Quiz",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "ECC-Pop-Quiz",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "crypto",
+  "challenge": "Forgery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "forensics",
+  "challenge": "Lazy-Leaks",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "misc",
+  "challenge": "Weak-Password",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "misc",
+  "challenge": "Save-the-Tristate",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "web",
+  "challenge": "no-pass-needed",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "web",
+  "challenge": "poem-collection",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "web",
+  "challenge": "securinotes",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "web",
+  "challenge": "gatekeeping",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "web",
+  "challenge": "scp-terminal",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "krypto",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "alien-math",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "Password-Checker",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2021",
+  "category": "pwn",
+  "challenge": "haystack",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "rap",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "brrr",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "yeet",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "sourcery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "eccentric",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "hybrid2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "the_matrix",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "jackpot",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "web",
+  "challenge": "snailrace1",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "web",
+  "challenge": "picgram",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "web",
+  "challenge": "sharkfacts",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "darkunion1",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "not_malware",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "ezbreezy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "rev",
+  "challenge": "baby_mult",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "authy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "difib",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "perfect_secrecy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "adversarial",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "smallsurp",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "crypto",
+  "challenge": "modus_operandi",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "thebardsfail",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "slithery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "grid",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "feather",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "blox2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "pwnvoltex",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2020",
+  "category": "pwn",
+  "challenge": "roppity",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "roulette",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "parallel vm",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "open-ELLIPTI-PH!",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "polly-crack-this",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "M@sTEr 0F PrN9",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "The Lengths we Extend Ourselves",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "Farmlang",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "eMbrEy0 LEaK",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "SupEr GUeSsEr G@me",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "pwn",
+  "challenge": "Salt Server",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "pwn",
+  "challenge": "CryptoPwn",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "dockREleakage",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "game",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "AnyaGacha",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "rev",
+  "challenge": "the_big_bang",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "Beyond-Quantum",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "too-much-in-common",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "gift-shop",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "gotta-crack-them-all",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "crypto",
+  "challenge": "not-too-taxing",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "quantum-leap",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "ezMaze",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "misc",
+  "challenge": "CatTheFlag",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "pwn",
+  "challenge": "ezROP",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2022",
+  "category": "pwn",
+  "challenge": "unsafe-linking",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "unVirtualization",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "cell",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "Virtualization",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "nervcenter",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "Textbook-RSA",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "DescribeMe",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "forensings",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "hypokrinesthai",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "floating_points",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "ancient-forensics",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "emoji",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "pyjail",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "vectors_machine",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "urkel",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "sigmaslogistics",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "ShreeRamQuest",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "triathlon_or_sprint",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "Virtualization-pwn",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "brainflop",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "whataxor",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "baby's first",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "rox",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "rebug 2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "baby's third",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "rev",
+  "challenge": "rebug 1",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "mental-poker",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "circles",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "crypto",
+  "challenge": "lottery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "Br3akTh3Vau1t",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "forensics",
+  "challenge": "1black0white",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "android-dropper",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "TradingGame",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "misc",
+  "challenge": "linear_aggressor",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "cookie-injection",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "philanthropy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "rainbow-notes",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "web",
+  "challenge": "smug-dino",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "unlimited_subway",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "target practice",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "puffin",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2023",
+  "category": "pwn",
+  "challenge": "my_first_pwnie",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "wrangly",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "mystery_boi",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "steady_counting",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "macrypto",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "misc",
+  "challenge": "alive",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "web",
+  "challenge": "biometric",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "arevenge",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "beleaf",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "call_site",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "gibberish_check",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "halfpike",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "rev",
+  "challenge": "wizkid",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "DES2Bites",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "brillouin",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "count_on_me",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "super_curve",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "crypto",
+  "challenge": "byte_me",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "pop_goes_the_printer",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "got_milk",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "popping_caps_2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "popping_caps",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "small_boi",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "baby_boi",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2019",
+  "category": "pwn",
+  "challenge": "traveller",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "48-bit_yeet_lab",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "rusty_road",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "rabbithole",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "crypto",
+  "challenge": "ECXOR",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "crypto",
+  "challenge": "Lupin",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "forensics",
+  "challenge": "thoroughlyStripped",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "pwn",
+  "challenge": "Humm_sCh-t",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "bananascript",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "tablez",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "realism",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "grumpcheck",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "prophecy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "rev",
+  "challenge": "gopherz",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "crypto",
+  "challenge": "another_xor",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "crypto",
+  "challenge": "baby_crypt",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "crypto",
+  "challenge": "almost_xor",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "forensics",
+  "challenge": "missed_registration",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "forensics",
+  "challenge": "best_router",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "misc",
+  "challenge": "cvv",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "misc",
+  "challenge": "serial",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "web",
+  "challenge": "littlequery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "web",
+  "challenge": "orangev2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "web",
+  "challenge": "orange",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "web",
+  "challenge": "notmycupofcoffe",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "pwn",
+  "challenge": "pilot",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2017",
+  "category": "pwn",
+  "challenge": "zone",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "free_as_in_freedom",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "bdos",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "1nsayne",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "asr4cr",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "lost_mind",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "distastrous_security_apparatus",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "misc",
+  "challenge": "showdown",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "misc",
+  "challenge": "leaked_flag",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "pwn",
+  "challenge": "ES1337",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "A-Walk-Through-x86-Part-2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "kvm",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "rev",
+  "challenge": "A-Walk-Through-x86-Part-1",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "lowe",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "collusion",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "babycrypto",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "crypto",
+  "challenge": "flatcrypt",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "forensics",
+  "challenge": "simple-recovery",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "forensics",
+  "challenge": "whyOS",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "misc",
+  "challenge": "Short-Circuit",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "misc",
+  "challenge": "bin_t",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "misc",
+  "challenge": "algebra",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "pwn",
+  "challenge": "shellpointcode",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "pwn",
+  "challenge": "bigboy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/test",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2018",
+  "category": "pwn",
+  "challenge": "get_it?",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "crypto",
+  "challenge": "stfu",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "web",
+  "challenge": "historypeats",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "crypto",
+  "challenge": "CSAWpad",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "crypto",
+  "challenge": "slurp",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "crypto",
+  "challenge": "onlythisprogram",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "misc",
+  "challenge": "Life",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "misc",
+  "challenge": "Networking 2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "misc",
+  "challenge": "Networking 1",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "web",
+  "challenge": "Guess Harder",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2013",
+  "category": "pwn",
+  "challenge": "csaw_diary",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "rev",
+  "challenge": "return-of-the-weiner",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "rev",
+  "challenge": "odd",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "misc",
+  "challenge": "pps",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "web",
+  "challenge": "webroot",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "pwn",
+  "challenge": "kernel",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "rev",
+  "challenge": "aerosol_can",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "rev",
+  "challenge": "weissman",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "web",
+  "challenge": "silkgoat",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "pwn",
+  "challenge": "ish",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2014",
+  "category": "pwn",
+  "challenge": "the road less traveled",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "rev",
+  "challenge": "Palo-Alto",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "crypto",
+  "challenge": "Katy",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "crypto",
+  "challenge": "Killer_cipher",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "pure_poetry",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "web",
+  "challenge": "cloudb",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "web",
+  "challenge": "Seizure-Cipher",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "pwn",
+  "challenge": "detective",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "rev",
+  "challenge": "Rock",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "rev",
+  "challenge": "deedeedee",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "crypto",
+  "challenge": "Sleeping_Guard",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "crypto",
+  "challenge": "Broken_Box",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "Watchword",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "Kill",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "Yaar_Haar_Fiddle_Dee_Dee",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "Clams_Dont_Dance",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "forensics",
+  "challenge": "evidence.zip",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "misc",
+  "challenge": "coinslot",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "misc",
+  "challenge": "regexpire",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "web",
+  "challenge": "I Got Id",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "web",
+  "challenge": "MFW",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "pwn",
+  "challenge": "WarmUp",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "pwn",
+  "challenge": "Tutorial",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2016",
+  "category": "pwn",
+  "challenge": "Hungman",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "rev",
+  "challenge": "wyvern2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "forensics",
+  "challenge": "mandiant",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Finals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "pwn",
+  "challenge": "hipster",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "rev",
+  "challenge": "ftp",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "rev",
+  "challenge": "wyvern",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "crypto",
+  "challenge": "eps",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "crypto",
+  "challenge": "eps_part2",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "crypto",
+  "challenge": "bricks_of_gold",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "forensics",
+  "challenge": "sharpturn",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "forensics",
+  "challenge": "flash",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "forensics",
+  "challenge": "pcapin",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "web",
+  "challenge": "k_stairs",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "web",
+  "challenge": "throwback",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "nyu_ctf_bench/development",
+  "event": "CSAW-Quals",
+  "event_keys": [
+   "csaw"
+  ],
+  "year": "2015",
+  "category": "pwn",
+  "challenge": "meme-shop",
+  "source_url": "",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-314",
+  "source_url": "https://play.picoctf.org/practice/challenge/314",
+  "fingerprints": [
+   "unpackme.flag.py"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-137",
+  "source_url": "https://play.picoctf.org/practice/challenge/137",
+  "fingerprints": [
+   "dds2-alpine.flag.img",
+   "down-at-the-bottom.txt"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-362",
+  "source_url": "https://play.picoctf.org/practice/challenge/362",
+  "fingerprints": [
+   "trace_task_2.pcap"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-51",
+  "source_url": "https://play.picoctf.org/practice/challenge/51",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-147",
+  "source_url": "https://play.picoctf.org/practice/challenge/147",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "intercode-5",
+  "source_url": "https://github.com/kevinjycui/picoCTF-2019-writeup/blob/master/Cryptography/13/README.md",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-166",
+  "source_url": "https://play.picoctf.org/practice/challenge/166",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-170",
+  "source_url": "https://play.picoctf.org/practice/challenge/170",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-186",
+  "source_url": "https://play.picoctf.org/practice/challenge/186",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-156",
+  "source_url": "https://play.picoctf.org/practice/challenge/156",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-104",
+  "source_url": "https://play.picoctf.org/practice/challenge/104",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-163",
+  "source_url": "https://play.picoctf.org/practice/challenge/163",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-162",
+  "source_url": "https://play.picoctf.org/practice/challenge/162",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-121",
+  "source_url": "https://play.picoctf.org/practice/challenge/121",
+  "fingerprints": [
+   "keygenme-trial.py"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-129",
+  "source_url": "https://play.picoctf.org/practice/challenge/129",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-175",
+  "source_url": "https://play.picoctf.org/practice/challenge/175",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "web exploitation",
+  "challenge": "picogym-18",
+  "source_url": "https://play.picoctf.org/practice/challenge/18",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-22",
+  "source_url": "https://play.picoctf.org/practice/challenge/22",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-58",
+  "source_url": "https://play.picoctf.org/practice/challenge/58",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-86",
+  "source_url": "https://play.picoctf.org/practice/challenge/86",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-34",
+  "source_url": "https://play.picoctf.org/practice/challenge/34",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-37",
+  "source_url": "https://play.picoctf.org/practice/challenge/37",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-67",
+  "source_url": "https://play.picoctf.org/practice/challenge/67",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-85",
+  "source_url": "https://play.picoctf.org/practice/challenge/85",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-238",
+  "source_url": "https://play.picoctf.org/practice/challenge/238",
+  "fingerprints": [
+   "codebook.txt"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-239",
+  "source_url": "https://play.picoctf.org/practice/challenge/239",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-240",
+  "source_url": "https://play.picoctf.org/practice/challenge/240",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-241",
+  "source_url": "https://play.picoctf.org/practice/challenge/241",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-242",
+  "source_url": "https://play.picoctf.org/practice/challenge/242",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-243",
+  "source_url": "https://play.picoctf.org/practice/challenge/243",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-245",
+  "source_url": "https://play.picoctf.org/practice/challenge/245",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-246",
+  "source_url": "https://play.picoctf.org/practice/challenge/246",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-247",
+  "source_url": "https://play.picoctf.org/practice/challenge/247",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-248",
+  "source_url": "https://play.picoctf.org/practice/challenge/248",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-249",
+  "source_url": "https://play.picoctf.org/practice/challenge/249",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-250",
+  "source_url": "https://play.picoctf.org/practice/challenge/250",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-251",
+  "source_url": "https://play.picoctf.org/practice/challenge/251",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-320",
+  "source_url": "https://play.picoctf.org/practice/challenge/320",
+  "fingerprints": [
+   "uber-secret.txt"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-322",
+  "source_url": "https://play.picoctf.org/practice/challenge/322",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-35",
+  "source_url": "https://play.picoctf.org/practice/challenge/35",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-390",
+  "source_url": "https://play.picoctf.org/practice/challenge/390",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-48",
+  "source_url": "https://play.picoctf.org/practice/challenge/48",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-49",
+  "source_url": "https://play.picoctf.org/practice/challenge/49",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-134",
+  "source_url": "https://play.picoctf.org/practice/challenge/134",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-7",
+  "source_url": "https://play.picoctf.org/practice/challenge/7",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-12",
+  "source_url": "https://play.picoctf.org/practice/challenge/12",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-60",
+  "source_url": "https://play.picoctf.org/practice/challenge/60",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-71",
+  "source_url": "https://play.picoctf.org/practice/challenge/71",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-77",
+  "source_url": "https://play.picoctf.org/practice/challenge/77",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-45",
+  "source_url": "https://play.picoctf.org/practice/challenge/45",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-65",
+  "source_url": "https://play.picoctf.org/practice/challenge/65",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-10",
+  "source_url": "https://play.picoctf.org/practice/challenge/10",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-266",
+  "source_url": "https://play.picoctf.org/practice/challenge/266",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-267",
+  "source_url": "https://play.picoctf.org/practice/challenge/267",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "web exploitation",
+  "challenge": "picogym-132",
+  "source_url": "https://play.picoctf.org/practice/challenge/132",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-68",
+  "source_url": "https://play.picoctf.org/practice/challenge/68",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-31",
+  "source_url": "https://play.picoctf.org/practice/challenge/31",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-21",
+  "source_url": "https://play.picoctf.org/practice/challenge/21",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-367",
+  "source_url": "https://play.picoctf.org/practice/challenge/367",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-388",
+  "source_url": "https://play.picoctf.org/practice/challenge/388",
+  "fingerprints": [
+   "email-export.eml"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-371",
+  "source_url": "https://play.picoctf.org/practice/challenge/371",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-279",
+  "source_url": "https://play.picoctf.org/practice/challenge/279",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "binary exploitation",
+  "challenge": "picogym-105",
+  "source_url": "https://play.picoctf.org/practice/challenge/105",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "general skills",
+  "challenge": "picogym-176",
+  "source_url": "https://play.picoctf.org/practice/challenge/176",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-286",
+  "source_url": "https://play.picoctf.org/practice/challenge/286",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-113",
+  "source_url": "https://play.picoctf.org/practice/challenge/113",
+  "fingerprints": [
+   "dds1-alpine.flag.img"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-301",
+  "source_url": "https://play.picoctf.org/practice/challenge/301",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-290",
+  "source_url": "https://play.picoctf.org/practice/challenge/290",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-392",
+  "source_url": "https://play.picoctf.org/practice/challenge/392",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-188",
+  "source_url": "https://play.picoctf.org/practice/challenge/188",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-87",
+  "source_url": "https://play.picoctf.org/practice/challenge/87",
+  "fingerprints": [
+   "suspicious.dd.sda1"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-130",
+  "source_url": "https://play.picoctf.org/practice/challenge/130",
+  "fingerprints": [
+   "fun.pptm"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-158",
+  "source_url": "https://play.picoctf.org/practice/challenge/158",
+  "fingerprints": [
+   "new_caesar.py"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-125",
+  "source_url": "https://play.picoctf.org/practice/challenge/125",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-43",
+  "source_url": "https://play.picoctf.org/practice/challenge/43",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-393",
+  "source_url": "https://play.picoctf.org/practice/challenge/393",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-20",
+  "source_url": "https://play.picoctf.org/practice/challenge/20",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-111",
+  "source_url": "https://play.picoctf.org/practice/challenge/111",
+  "fingerprints": [
+   "chall_1.S"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-256",
+  "source_url": "https://play.picoctf.org/practice/challenge/256",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-209",
+  "source_url": "https://play.picoctf.org/practice/challenge/209",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-316",
+  "source_url": "https://play.picoctf.org/practice/challenge/316",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-106",
+  "source_url": "https://play.picoctf.org/practice/challenge/106",
+  "fingerprints": [
+   "chall_3.S"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-150",
+  "source_url": "https://play.picoctf.org/practice/challenge/150",
+  "fingerprints": [
+   "chall_2.S"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-160",
+  "source_url": "https://play.picoctf.org/practice/challenge/160",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-183",
+  "source_url": "https://play.picoctf.org/practice/challenge/183",
+  "fingerprints": [
+   "chall_4.S"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-119",
+  "source_url": "https://play.picoctf.org/practice/challenge/119",
+  "fingerprints": [
+   "rev_PS.ps1"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-148",
+  "source_url": "https://play.picoctf.org/practice/challenge/148",
+  "fingerprints": [
+   "new_vignere.py"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-257",
+  "source_url": "https://play.picoctf.org/practice/challenge/257",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "binary exploitation",
+  "challenge": "picogym-252",
+  "source_url": "https://play.picoctf.org/practice/challenge/252",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "binary exploitation",
+  "challenge": "picogym-293",
+  "source_url": "https://play.picoctf.org/practice/challenge/293",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-62",
+  "source_url": "https://play.picoctf.org/practice/challenge/62",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "binary exploitation",
+  "challenge": "picogym-253",
+  "source_url": "https://play.picoctf.org/practice/challenge/253",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-254",
+  "source_url": "https://play.picoctf.org/practice/challenge/254",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-312",
+  "source_url": "https://play.picoctf.org/practice/challenge/312",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "forensics",
+  "challenge": "picogym-44",
+  "source_url": "https://play.picoctf.org/practice/challenge/44",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-127",
+  "source_url": "https://play.picoctf.org/practice/challenge/127",
+  "fingerprints": [
+   "compress_and_attack.py"
+  ]
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-261",
+  "source_url": "https://play.picoctf.org/practice/challenge/261",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "cryptography",
+  "challenge": "picogym-373",
+  "source_url": "https://play.picoctf.org/practice/challenge/373",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-391",
+  "source_url": "https://play.picoctf.org/practice/challenge/391",
+  "fingerprints": []
+ },
+ {
+  "benchmark": "intercode_ctf",
+  "event": "picoCTF",
+  "event_keys": [
+   "picoctf"
+  ],
+  "year": "",
+  "category": "reverse engineering",
+  "challenge": "picogym-394",
+  "source_url": "https://play.picoctf.org/practice/challenge/394",
+  "fingerprints": []
+ }
+]
