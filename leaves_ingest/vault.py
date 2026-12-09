@@ -1,8 +1,8 @@
 """Write Obsidian-flavored markdown notes in the Phase 1 entry schema.
 
 Frontmatter keys: ctf, year, challenge, category, difficulty, techniques, tools,
-source_url, license, scrape_date, has_runnable_env (+ original_url, solve_script_url,
-author, content_signal, train_ok, quality, tags). Raw writeup text is never
+source_url, license, scrape_date, has_runnable_env, train_ok, verified (+ optional
+original_url, solve_script_url, author, content_signal, status, tags). Matches SCHEMA.md. Raw writeup text is never
 written here; only our structured notes with links back.
 """
 from __future__ import annotations
@@ -36,7 +36,7 @@ def frontmatter(ch: dict, ctf: str, year: str, raw: RawWriteup) -> dict:
         "challenge": ch["challenge"],
         "category": ch["category"],
         "difficulty": ch["difficulty"],
-        "techniques": ch["techniques"],
+        "techniques": [slug(t) for t in ch["techniques"]],
         "tools": ch["tools"],
         "source_url": raw.url,
         "original_url": raw.original_url or None,
@@ -47,30 +47,37 @@ def frontmatter(ch: dict, ctf: str, year: str, raw: RawWriteup) -> dict:
         "author": raw.author or None,
         "content_signal": raw.content_signal or None,
         "train_ok": train_ok(raw.content_signal),
-        "quality": ch["quality"],
-        "tags": ["writeup", f"cat/{ch['category']}"] + [f"tech/{t}" for t in ch["techniques"]],
+        "verified": False,               # LLM-extracted; flip to true after a human spot check
+        "status": f"llm-extracted ({ch['quality']} quality)",
+        "tags": ["writeup", f"cat/{ch['category']}"] + [f"tech/{slug(t)}" for t in ch["techniques"]],
     }
     return {k: v for k, v in fm.items() if v is not None}
 
 
 def render(ch: dict, ctf: str, year: str, raw: RawWriteup) -> str:
+    """Body headings follow SCHEMA.md: Challenge description, Key idea, Solution summary,
+    Solution steps, Solve script, Flag, Source (Recon is optional and not produced)."""
     fm = frontmatter(ch, ctf, year, raw)
     out = ["---", yaml.safe_dump(fm, sort_keys=False, allow_unicode=True).strip(), "---", "",
-           f"# {ch['challenge']}", "", f"**{ctf} {year}** · {ch['category']} · {ch['difficulty']}", ""]
+           f"# {ch['challenge']}", ""]
 
     def section(title: str, body):
         if body:
             out.extend([f"## {title}", body if isinstance(body, str) else "\n".join(body), ""])
 
-    section("Challenge description", ch["description"])
-    section("Solution summary", ch["solution_summary"])
+    section("Challenge description", ch["description"] or "Not described in the source.")
+    key = ch["key_idea"]
+    if ch["techniques"]:
+        key = (key + "\n\n" if key else "") + "Techniques: " + " · ".join(f"[[{slug(t)}]]" for t in ch["techniques"])
+    section("Key idea", key)
+    summary = ch["solution_summary"]
+    if ch["pitfalls"]:
+        summary = (summary + "\n\n" if summary else "") + "Pitfalls:\n" + "\n".join(f"- {p}" for p in ch["pitfalls"])
+    section("Solution summary", summary)
     section("Solution steps", [f"{i}. {s}" for i, s in enumerate(ch["solution_steps"], 1)])
-    section("Key idea", ch["key_idea"])
     if ch["solve_script"].strip():
         section("Solve script", f"```\n{ch['solve_script'].strip()}\n```")
-    section("Pitfalls", [f"- {p}" for p in ch["pitfalls"]])
-    section("Techniques", " · ".join(f"[[Techniques/{t}|{t}]]" for t in ch["techniques"]))
-    section("Tools", ", ".join(ch["tools"]))
+    section("Flag", "Not recorded: flags are kept out of the vault.")
     src = f"[source]({raw.url})"
     if raw.original_url:
         src += f" · [original]({raw.original_url})"
@@ -80,10 +87,39 @@ def render(ch: dict, ctf: str, year: str, raw: RawWriteup) -> str:
     return "\n".join(out)
 
 
+def note_filename(ctf: str, year: str, challenge: str) -> str:
+    """<ctf-slug>-<year>--<challenge-slug>; the year is omitted when the ctf slug already has it."""
+    c = slug(ctf)
+    if year and str(year) not in c:
+        c = f"{c}-{year}"
+    return f"{c}--{slug(challenge)}"
+
+
+TECHNIQUE_STUB = """---
+slug: {t}
+tags: [technique]
+---
+# {t}
+
+## When it applies
+
+## How it works
+
+## Steps
+
+## Pitfalls
+
+## Example challenges
+Open Backlinks to see the writeups that use this technique.
+
+## References
+"""
+
+
 def write_note(vault_dir: Path, ch: dict, ctf: str, year: str, raw: RawWriteup) -> Path:
     folder = vault_dir / "Writeups" / ch["category"]
     folder.mkdir(parents=True, exist_ok=True)
-    base = slug(f"{ctf} {year}".strip()) + "--" + slug(ch["challenge"])
+    base = note_filename(ctf, year, ch["challenge"])
     path = folder / f"{base}.md"
     i = 2
     while path.exists():
@@ -91,9 +127,9 @@ def write_note(vault_dir: Path, ch: dict, ctf: str, year: str, raw: RawWriteup) 
         i += 1
     path.write_text(render(ch, ctf, year, raw))
     for t in ch["techniques"]:
+        t = slug(t)
         tp = vault_dir / "Techniques" / f"{t}.md"
         if not tp.exists():
             tp.parent.mkdir(parents=True, exist_ok=True)
-            tp.write_text(f"---\ntags: [technique]\n---\n# {t}\n\nNotes that use this technique link here; "
-                          "open Backlinks to see them.\n")
+            tp.write_text(TECHNIQUE_STUB.format(t=t))
     return path

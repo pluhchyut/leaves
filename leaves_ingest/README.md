@@ -29,8 +29,7 @@ python -m leaves_ingest spot-check -n 20    # -> vault/Spot checks/spot-check-<d
 4. **Extract** with Claude (`claude-opus-5-5`, structured JSON output, server-side refusal
    fallback on). One note per challenge covered. The prompt forbids flags and wargame passwords.
 5. **Re-check** the challenge names Claude found against the benchmark list and cutoff, then
-   write `vault/Writeups/<category>/<ctf-year>--<challenge>.md` and stub technique notes in
-   `vault/Techniques/`.
+   write the note and any missing technique stubs.
 
 ## Benchmark exclusion
 
@@ -42,10 +41,13 @@ link or by distinctive file names from the task (weaker; see below).
 
 ## Entry schema (frontmatter)
 
-`ctf, year, challenge, category, difficulty, techniques, tools, source_url, license,
-scrape_date, has_runnable_env` plus `original_url, solve_script_url, author, content_signal,
-train_ok, quality, tags`. Body sections: Challenge description, Solution summary, Solution
-steps, Key idea, Solve script, Pitfalls, Techniques, Tools, Source.
+Follows the repo's SCHEMA.md. Required: `challenge, ctf, year, category, difficulty, techniques,
+tools, source_url, license, scrape_date, has_runnable_env, train_ok, verified` (always `false`
+from the pipeline until a human checks it). Optional: `original_url, solve_script_url, author,
+content_signal, status, tags`. Body: Challenge description, Key idea (with `[[technique]]` links),
+Solution summary (with pitfalls), Solution steps, Solve script, Flag (never recorded), Source.
+Files: `vault/Writeups/<category>/<ctf-slug>-<year>--<challenge-slug>.md`, technique stubs in
+`vault/Techniques/<slug>.md`.
 
 `train_ok` is false when the source's robots.txt says `ai-train=no` (CTFtime does). Keep those
 notes out of any fine-tuning set; `skip_if_ai_train_no: true` drops them entirely.
