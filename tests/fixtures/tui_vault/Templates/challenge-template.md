@@ -1,0 +1,5 @@
+---
+challenge: ""
+year:
+---
+## Key idea
