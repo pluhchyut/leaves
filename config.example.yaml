@@ -1,0 +1,30 @@
+# Copy to config.yaml and edit. Values marked GUESS are first guesses.
+user_agent: "leaves-ingest/0.1 (CTF writeup research crawler)"   # add a contact URL or email here
+min_delay_seconds: 3          # per-host floor; robots.txt Crawl-delay wins when larger (CTFtime: 10)
+min_words: 150                # GUESS: shorter posts are skipped
+near_duplicate_bits: 3        # simhash distance counted as a duplicate
+vault_dir: vault              # point at your Obsidian vault folder if you want notes there directly
+skip_if_ai_train_no: false    # true = skip any page whose robots.txt says ai-train=no
+
+llm:
+  model: claude-opus-5-5
+  effort: medium
+  max_tokens: 16000
+  fallbacks: true             # server-side fallback if a request is declined
+
+ctftime:
+  enabled: true
+  start_id: null              # null = newest writeup, walking down
+  max_writeups: 50
+  follow_original_link: true
+
+github:
+  enabled: true
+  # GUESS: starter list of well-known writeup collections. Check each repo's
+  # license (it is recorded on every note) and prune before a large run.
+  repos:
+    - p4-team/ctf
+    - sajjadium/ctf-writeups
+    - welchbj/ctf
+    - Dvd848/CTFs
+  max_files_per_repo: 500

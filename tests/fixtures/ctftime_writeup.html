@@ -1,0 +1,19 @@
+<!-- SYNTHETIC fixture modeled on the text layout of a CTFtime writeup page; not a copy of a real page. -->
+<html><head><title>CTFtime.org / Example CTF 2024 / Baby Heap / Writeup</title></head>
+<body>
+<nav><a href="/">CTFtime</a> <a href="/event/list/">CTFs</a></nav>
+<ul class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/event/1">Example CTF 2024</a></li></ul>
+<h2>Baby Heap</h2>
+<p>by <a href="/team/123">teamfoo</a></p>
+<p><b>Tags:</b> <a href="/x">pwn</a> <a href="/y">heap</a></p>
+<p>Rating: 4.5</p>
+<div id="id_description">
+<h1>Baby Heap</h1>
+<p>The binary lets us allocate and free chunks and has a use-after-free in the edit menu.</p>
+<p>We poison the tcache next pointer to get an allocation on __free_hook, overwrite it with system, then free a chunk containing /bin/sh.</p>
+<pre>edit(0, p64(free_hook))</pre>
+</div>
+<a href="https://blog.example.org/baby-heap">Original writeup</a> (https://blog.example.org/baby-heap)
+<h3>Comments</h3><p>nice</p>
+<footer>© 2012 — 2026 CTFtime team</footer>
+</body></html>
