@@ -3,6 +3,9 @@
   leaves build-index --vault vault --out index/vault.sqlite   (fallback builder; ingest owns the real one)
   leaves search "rsa small exponent" --index index/vault.sqlite --category crypto
   leaves eval ...                                             (see leaves/eval/run.py)
+  leaves key enroll|test|status|forget                       (hardware key gate, see leaves/keygate.py)
+
+Every command except `key` needs a tap of the enrolled FIDO2 key. LEAVES_NO_KEY=1 or CI skips it.
 """
 from __future__ import annotations
 
@@ -10,7 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import vaultdb
+from . import keygate, vaultdb
 
 COMMAND = Path(__file__).resolve().parents[1] / "harness" / "commands" / "vault_search.py"
 
@@ -28,7 +31,15 @@ def main(argv=None):
     s.add_argument("--k", type=int, default=5)
     s.add_argument("--read", type=int)
     sub.add_parser("eval", help="run the benchmark harness (pass --help after eval)", add_help=False)
+    k = sub.add_parser("key", help="manage the hardware key that unlocks leaves")
+    k.add_argument("action", choices=["enroll", "test", "status", "forget"])
     args, rest = ap.parse_known_args(argv)
+
+    if args.cmd == "key":
+        if rest:
+            ap.error(f"unrecognized arguments: {' '.join(rest)}")
+        return keygate.cli(args.action)
+    keygate.require()
 
     if args.cmd == "eval":
         from .eval.run import main as eval_main
