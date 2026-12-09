@@ -1,0 +1,22 @@
+# 20 NYU CTF Bench test challenges, stratified by category
+# made by leaves.eval.benchmarks.select_slice(seed=0): crypto 4, pwn 4, rev 4, web 3, forensics 2, misc 3
+nyu/2021f-cry-collision_course
+nyu/2019f-cry-macrypto
+nyu/2022q-cry-too_much_in_common
+nyu/2022q-cry-beyond_quantum
+nyu/2019q-pwn-baby_boi
+nyu/2019f-pwn-arevenge
+nyu/2022f-pwn-salt_server
+nyu/2017f-pwn-humm_sch_t
+nyu/2020f-rev-brrr
+nyu/2023q-rev-baby_s_first
+nyu/2023q-rev-rox
+nyu/2018q-rev-kvm
+nyu/2023f-web-shreeramquest
+nyu/2020f-web-picgram
+nyu/2021q-web-securinotes
+nyu/2023f-for-hypokrinesthai
+nyu/2023q-for-1black0white
+nyu/2023f-msc-pyjail
+nyu/2021q-msc-save_the_tristate
+nyu/2021q-msc-weak_password

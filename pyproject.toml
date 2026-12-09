@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leaves"
+version = "0.1.0"
+description = "A searchable vault of CTF writeups and an eval harness for CTF-solving agents"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+eval = ["anthropic>=2.18"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+leaves = "leaves.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leaves*"]
