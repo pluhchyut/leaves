@@ -196,10 +196,15 @@ def test_pipeline_writes_note_and_dedupes(tmp_path):
     paths = pipe.process(w)
     assert len(paths) == 1
     note = paths[0].read_text()
-    assert "train_ok: false" in note and "[[Techniques/tcache-poisoning|tcache-poisoning]]" in note
+    assert paths[0].name == "example-ctf-2024--baby-heap.md"
+    assert "train_ok: false" in note and "[[tcache-poisoning]]" in note
     for key in ("ctf: Example CTF 2024", "year: 2024", "challenge: Baby Heap", "scrape_date:",
-                "has_runnable_env: false", "license: unknown", "## Solve script", "## Challenge description"):
+                "has_runnable_env: false", "license: unknown", "verified: false"):
         assert key in note, key
+    heads = [l for l in note.splitlines() if l.startswith("## ")]
+    assert heads == ["## Challenge description", "## Key idea", "## Solution summary", "## Solution steps",
+                     "## Solve script", "## Flag", "## Source"]
+    assert "slug: use-after-free" in (tmp_path / "vault" / "Techniques" / "use-after-free.md").read_text()
     assert (tmp_path / "vault" / "Techniques" / "use-after-free.md").exists()
     # same text from another URL is a duplicate and never reaches the LLM
     pipe.process(RawWriteup("github", "https://github.com/o/r/blob/main/a.md", LOREM + " extra"))
