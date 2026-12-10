@@ -1,0 +1,333 @@
+/* leaves ui: phosphor green on near-black, amber for the key */
+
+$lv-bg: #0b0f0c;
+$lv-panel: #0f1511;
+$lv-line: #1d2a21;
+$lv-dim: #5f7466;
+$lv-accent: #39ff88;
+$lv-amber: #ffb000;
+
+Screen {
+    background: $lv-bg;
+    color: #cfd8d2;
+}
+
+* {
+    scrollbar-background: $lv-bg;
+    scrollbar-background-hover: $lv-bg;
+    scrollbar-background-active: $lv-bg;
+    scrollbar-color: #1f3a29;
+    scrollbar-color-hover: #2f5a3d;
+    scrollbar-color-active: $lv-accent;
+    scrollbar-size-vertical: 1;
+}
+
+#topbar {
+    dock: top;
+    height: 1;
+    background: #0e1410;
+}
+
+Footer {
+    background: #0e1410;
+}
+
+TabbedContent {
+    height: 1fr;
+}
+
+Tabs {
+    background: $lv-bg;
+}
+
+Tab {
+    color: $lv-dim;
+}
+
+Tab.-active {
+    color: $lv-accent;
+    text-style: bold;
+}
+
+Underline > .underline--bar {
+    color: $lv-accent;
+    background: $lv-line;
+}
+
+TabPane {
+    padding: 0;
+}
+
+.section {
+    color: $lv-dim;
+    text-style: bold;
+    padding: 0 1;
+    height: 1;
+    margin-top: 1;
+}
+
+OptionList {
+    background: $lv-bg;
+    border: none;
+    padding: 0;
+}
+
+OptionList:focus {
+    border: none;
+}
+
+OptionList > .option-list--option-highlighted {
+    background: #16301f;
+}
+
+DataTable {
+    background: $lv-bg;
+    height: 1fr;
+}
+
+DataTable > .datatable--header {
+    background: $lv-bg;
+    color: $lv-dim;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #16301f;
+}
+
+DataTable:focus > .datatable--cursor {
+    background: #1d4a2c;
+}
+
+DataTable > .datatable--even-row {
+    background: #0d130f;
+}
+
+Input {
+    background: $lv-panel;
+    border: tall $lv-line;
+    color: #e6efe9;
+}
+
+Input:focus {
+    border: tall $lv-accent;
+}
+
+Input > .input--placeholder {
+    color: #3f5446;
+}
+
+Markdown {
+    background: $lv-bg;
+    padding: 0 1;
+}
+
+MarkdownH1, MarkdownH2, MarkdownH3 {
+    color: $lv-accent;
+    background: $lv-bg;
+    content-align: left middle;
+}
+
+MarkdownBlockQuote {
+    border-left: outer $lv-amber;
+    background: #15130b;
+}
+
+MarkdownFence {
+    background: #0f1712;
+    margin: 0 0 1 0;
+}
+
+/* ---------------------------------------------------------------- vault tab */
+
+#sidebar {
+    width: 26;
+    border-right: solid $lv-line;
+}
+
+#cats {
+    height: auto;
+    max-height: 16;
+}
+
+#vault-stats {
+    height: auto;
+}
+
+#center {
+    width: 1fr;
+    padding: 0 1;
+}
+
+#search {
+    margin-top: 1;
+}
+
+#hits {
+    height: 1;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+#preview {
+    width: 44%;
+    border-left: solid $lv-line;
+}
+
+#meta {
+    height: auto;
+    padding: 1 2;
+    background: $lv-panel;
+    border-bottom: solid $lv-line;
+}
+
+#note-scroll {
+    height: 1fr;
+}
+
+/* ----------------------------------------------------------- techniques tab */
+
+#tech-side {
+    width: 34;
+    border-right: solid $lv-line;
+}
+
+#tech-filter {
+    margin: 0 1;
+}
+
+#tech-list {
+    height: 1fr;
+}
+
+#tech-main {
+    width: 1fr;
+}
+
+#tech-scroll {
+    height: 2fr;
+}
+
+#tech-uses {
+    height: 1fr;
+    padding: 0 1;
+}
+
+/* ---------------------------------------------------------------- evals tab */
+
+#run-side {
+    width: 30;
+    border-right: solid $lv-line;
+}
+
+#run-main {
+    width: 1fr;
+    padding: 0 1;
+}
+
+#run-summary {
+    height: auto;
+    padding: 1;
+}
+
+#episodes {
+    height: 1fr;
+}
+
+#report-scroll {
+    height: 16;
+    border-top: solid $lv-line;
+}
+
+/* ------------------------------------------------------------------ ask tab */
+
+#ask-pane {
+    padding: 0 2;
+}
+
+#ask-head {
+    height: 3;
+    padding-top: 1;
+}
+
+#chat {
+    height: 1fr;
+    border: round $lv-line;
+    padding: 0 1;
+}
+
+.user-msg {
+    margin-top: 1;
+    padding: 0 1;
+    background: #101a13;
+}
+
+.bot-msg {
+    margin: 1 0 0 2;
+}
+
+.tool-msg {
+    height: auto;
+}
+
+#ask-status {
+    height: 1;
+}
+
+/* -------------------------------------------------------------- lock screen */
+
+LockScreen {
+    align: center middle;
+    background: $lv-bg;
+}
+
+#lock-wrap {
+    height: auto;
+}
+
+#lock {
+    width: 62;
+    height: auto;
+    padding: 1 3;
+    border: round #1f3326;
+    background: #0d1410;
+}
+
+#logo {
+    color: $lv-amber;
+    text-style: bold;
+    height: auto;
+}
+
+#logo.ok {
+    color: $lv-accent;
+}
+
+#logo.fail {
+    color: #ff5f6d;
+}
+
+#tagline {
+    color: $lv-dim;
+    margin-bottom: 1;
+    padding-left: 1;
+}
+
+#gate-status {
+    height: 1;
+}
+
+#pin {
+    width: 30;
+    margin: 1 0 0 2;
+}
+
+#gate-meta {
+    margin-top: 1;
+    height: auto;
+}
+
+#gate-hint {
+    height: 1;
+    margin-top: 1;
+}
