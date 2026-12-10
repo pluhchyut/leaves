@@ -1,0 +1,6 @@
+anthropic>=2.18
+requests>=2.32
+beautifulsoup4>=4.12
+markdownify>=0.13
+PyYAML>=6.0
+pytest>=8
