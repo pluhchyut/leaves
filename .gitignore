@@ -1,7 +1,7 @@
 __pycache__/
 *.egg-info/
 .venv/
-runs/
+/runs/
 .pytest_cache/
 .env
 third_party/

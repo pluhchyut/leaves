@@ -374,3 +374,142 @@ def test_lock_screen_pin_entry(vault, monkeypatch):
 
     asyncio.run(go())
     assert seen["pin"] == "1234"
+
+
+# ------------------------------------------------------------------ solver
+
+
+def test_route_and_challenge_json():
+    from leaves.tui import solver as S
+    assert S.route("anything", "pwn") == "pwn"
+    assert S.route("anything", "bogus") == "misc"          # unknown category falls through to triage
+    assert S.route("tiny RSA with small e") == "crypto"
+    assert S.route("stack buffer overflow, ret2libc") == "pwn"
+    assert S.route("no hints here") == "misc"
+    ch = S.Challenge.from_json(
+        {"name": "C", "category": "pwn", "description": "d", "host": "h", "port": 1, "flag": "flag{a}"})
+    assert ch.name == "C" and ch.category == "pwn" and ch.port == 1 and ch.flag == "flag{a}"
+
+
+def test_solver_tools_and_flag_check(vault, tmp_path):
+    from leaves.tui import solver as S
+    ch = S.Challenge(name="C", category="crypto", description="rsa", flag="flag{ok}", workdir=tmp_path)
+    s = S.Solver(vault, ch)
+    names = [t["name"] for t in s.tools()]
+    assert "run" in names and "submit_flag" in names and "give_up" in names and "vault_search" in names
+    assert "run" not in [t["name"] for t in S.Solver(vault, ch, allow_shell=False).tools()]
+    assert "cryptography challenge" in s.system() and "crypto" in s.system()
+    # flag gate: empty, instructional, bad format, wrong, then correct
+    assert s._check_flag("")[1]
+    assert s._check_flag("you would compute the cube root")[1]
+    assert s._check_flag("not-a-flag")[1]
+    assert s._check_flag("flag{nope}")[1] and not s.result.solved
+    msg, err, stop = s._check_flag("flag{ok}")
+    assert not err and stop and s.result.solved and s.result.flag == "flag{ok}"
+
+
+def test_solver_loop_runs_and_submits(vault, tmp_path):
+    from leaves.tui import solver as S
+    (tmp_path / "chall").write_text("binary")
+    ch = S.Challenge(name="Win", category="pwn", description="overflow", flag="flag{pwned}", workdir=tmp_path)
+    run_tu = SimpleNamespace(type="tool_use", id="t1", name="run", input={"cmd": "file chall", "timeout": 5})
+    sub_tu = SimpleNamespace(type="tool_use", id="t2", name="submit_flag", input={"flag": "flag{pwned}"})
+    client = _FakeClient([
+        _FakeStream(["Looking."], _msg("tool_use", SimpleNamespace(type="text", text="Looking."), run_tu)),
+        _FakeStream(["Got it."], _msg("tool_use", SimpleNamespace(type="text", text="Got it."), sub_tu)),
+    ])
+    calls = []
+
+    def fake_runner(cmd, cwd, timeout):
+        calls.append((cmd, str(cwd), timeout))
+        return "ELF 64-bit LSB executable", 0
+
+    s = S.Solver(vault, ch, runner=fake_runner)
+    s._client = client
+    seen = {"tools": [], "text": ""}
+
+    async def text(x):
+        seen["text"] += x
+
+    async def tool(n, a):
+        seen["tools"].append(n)
+
+    async def status(x):
+        pass
+
+    result = asyncio.run(s.solve(agent.Callbacks(text=text, tool=tool, status=status)))
+    assert result.solved and result.flag == "flag{pwned}" and result.stopped_reason == "flag"
+    assert calls == [("file chall", str(tmp_path), 5)]
+    assert seen["tools"] == ["run", "submit_flag"]
+    first = client.calls[0]
+    assert first["fallbacks"] == "default" and first["output_config"] == {"effort": "high"}
+    assert "run" in [t["name"] for t in first["tools"]]
+    # assistant tool_use then user tool_result carrying the shell output
+    assert any(m["role"] == "user" and isinstance(m["content"], list)
+               and "ELF" in m["content"][0]["content"] for m in s.messages)
+
+
+def test_solver_give_up(vault, tmp_path):
+    from leaves.tui import solver as S
+    ch = S.Challenge(name="C", category="misc", description="?", workdir=tmp_path)
+    gu = SimpleNamespace(type="tool_use", id="g", name="give_up", input={"reason": "stuck"})
+    client = _FakeClient([_FakeStream([], _msg("tool_use", gu))])
+    s = S.Solver(vault, ch)
+    s._client = client
+
+    async def noop(*a):
+        pass
+
+    result = asyncio.run(s.solve(agent.Callbacks(text=noop, tool=noop, status=noop)))
+    assert not result.solved and result.stopped_reason == "gave_up"
+
+
+def test_run_shell_bounds(tmp_path):
+    from leaves.tui import solver as S
+    out, code = S._run_shell("echo hello", tmp_path, 5)
+    assert code == 0 and "hello" in out
+    out, code = S._run_shell("sleep 5", tmp_path, 1)
+    assert code == -1 and "killed" in out
+    big, code = S._run_shell("python3 -c \"print('a'*20000)\"", tmp_path, 5)
+    assert code == 0 and len(big) <= S.RUN_OUTPUT_CHARS + 80 and "truncated" in big
+
+
+def test_app_solve_tab(vault, monkeypatch):
+    monkeypatch.setenv("LEAVES_NO_KEY", "1")
+    from leaves.tui import solver as S
+
+    captured = {}
+
+    class FakeSolver:
+        def __init__(self, vault, ch, **kw):
+            captured["ch"] = ch
+            self.result = S.Result(category=S.route(ch.description, ch.category))
+
+        async def solve(self, cb):
+            await cb.tool("run", {"cmd": "file chall"})
+            await cb.text("Found an overflow.")
+            self.result.solved = True
+            self.result.flag = "flag{done}"
+            self.result.steps = 2
+            self.result.stopped_reason = "flag"
+            return self.result
+
+    async def go():
+        app = _app(vault)
+        async with app.run_test(size=(150, 44)) as pilot:
+            await pilot.pause()
+            monkeypatch.setattr(app, "_make_solver", lambda ch: FakeSolver(vault, ch))
+            await pilot.press("5")
+            assert app.query_one("#tabs").active == "solve"
+            app.query_one("#solve-name").value = "Win Jump"
+            app.query_one("#solve-desc").value = "stack buffer overflow"
+            await app.query_one("#solve-desc").action_submit()
+            await pilot.pause(0.2)
+            assert captured["ch"].name == "Win Jump"
+            log = str(app.query_one("#solve-log").render() if hasattr(app.query_one("#solve-log"), "render") else "")
+            assert not app._solve_busy
+            # the routed category and the solved flag made it into the log
+            kids = " ".join(str(w.render()) for w in app.query("#solve-log Static") if hasattr(w, "render"))
+            assert "pwn" in kids and "flag{done}" in kids
+
+    asyncio.run(go())

@@ -274,6 +274,36 @@ MarkdownFence {
     height: 1;
 }
 
+/* ------------------------------------------------------------------ solve tab */
+
+#solve-pane {
+    padding: 0 2;
+}
+
+#solve-head {
+    height: 2;
+    padding-top: 1;
+}
+
+#solve-form {
+    height: 3;
+}
+
+#solve-form Input {
+    width: 1fr;
+    margin-right: 1;
+}
+
+#solve-log {
+    height: 1fr;
+    border: round $lv-line;
+    padding: 0 1;
+}
+
+#solve-status {
+    height: 1;
+}
+
 /* -------------------------------------------------------------- lock screen */
 
 LockScreen {

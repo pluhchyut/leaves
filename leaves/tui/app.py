@@ -4,7 +4,8 @@
   leaves ui --index path/to/vault.sqlite --vault path/to/vault --runs runs
 
 Opens on a lock screen that runs the same FIDO2 challenge as every other `leaves`
-command (leaves/keygate.py), then shows four tabs: Vault, Techniques, Evals, Ask.
+command (leaves/keygate.py), then shows five tabs: Vault, Techniques, Evals, Ask,
+and Solve (the category-routed CTF solver, see leaves/tui/solver.py).
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ from textual.widgets.option_list import Option
 from .. import keygate
 from ..eval.report import summarize
 from .agent import Asker, Callbacks, credentials_hint
+from .solver import Challenge, Solver
 from .data import Entry, Run, Vault, by_category, event_label, load_runs, slugify, solve_script
 
 CAT_COLORS = {
@@ -254,6 +256,7 @@ class LeavesApp(App):
         Binding("2", "tab('techniques')", "techniques", show=False),
         Binding("3", "tab('evals')", "evals", show=False),
         Binding("4", "tab('ask')", "ask", show=False),
+        Binding("5", "tab('solve')", "solve", show=False),
         Binding("o", "open_source", "open source"),
         Binding("c", "copy_solve", "copy solve script"),
         Binding("a", "ask_about", "ask AI about note"),
@@ -323,6 +326,17 @@ class LeavesApp(App):
                     yield Static(id="ask-status")
                     yield Input(placeholder="ask the vault   e.g. heap chall, glibc 2.31, UAF on a note struct. where do I start?",
                                 id="ask-input")
+            with TabPane("5 solve", id="solve"):
+                with Vertical(id="solve-pane"):
+                    yield Static(id="solve-head")
+                    with Horizontal(id="solve-form"):
+                        yield Input(placeholder="challenge name", id="solve-name")
+                        yield Input(placeholder="category (auto)", id="solve-cat")
+                        yield Input(placeholder="workdir — folder the shell runs in", id="solve-workdir")
+                    with VerticalScroll(id="solve-log"):
+                        yield Static(id="solve-empty")
+                    yield Static(id="solve-status")
+                    yield Input(placeholder="paste the challenge prompt, then Enter to solve", id="solve-desc")
         yield Footer()
 
     def on_mount(self) -> None:
@@ -332,6 +346,7 @@ class LeavesApp(App):
         self._fill_techniques()
         self._load_runs()
         self._setup_ask()
+        self._setup_solve()
         self.run_search()
         if self.lock and not keygate.bypass_reason():
             self.push_screen(LockScreen())
@@ -488,14 +503,16 @@ class LeavesApp(App):
 
     def action_focus_search(self) -> None:
         tabs = self.query_one("#tabs", TabbedContent)
-        target = {"vault": "#search", "techniques": "#tech-filter", "ask": "#ask-input"}.get(tabs.active, "#search")
+        target = {"vault": "#search", "techniques": "#tech-filter", "ask": "#ask-input",
+                  "solve": "#solve-desc"}.get(tabs.active, "#search")
         if tabs.active not in ("vault", "techniques", "ask"):
             tabs.active = "vault"
         self.query_one(target).focus()
 
     def action_tab(self, tab: str) -> None:
         self.query_one("#tabs", TabbedContent).active = tab
-        focus = {"vault": "#results", "techniques": "#tech-list", "evals": "#run-list", "ask": "#ask-input"}[tab]
+        focus = {"vault": "#results", "techniques": "#tech-list", "evals": "#run-list",
+                 "ask": "#ask-input", "solve": "#solve-desc"}[tab]
         self.query_one(focus).focus()
 
     def action_open_source(self) -> None:
@@ -700,6 +717,10 @@ class LeavesApp(App):
             t = Text(f" {SPIN[self._frame % len(SPIN)]} ", style=f"bold {AMBER}")
             t.append(self._ask_status, style="#8a9a8f")
             self.query_one("#ask-status", Static).update(t)
+        if getattr(self, "_solve_busy", False):
+            t = Text(f" {SPIN[self._frame % len(SPIN)]} ", style=f"bold {AMBER}")
+            t.append(self._solve_status, style="#8a9a8f")
+            self.query_one("#solve-status", Static).update(t)
 
     @on(Input.Submitted, "#ask-input")
     async def _ask(self, event: Input.Submitted) -> None:
@@ -762,6 +783,90 @@ class LeavesApp(App):
         chat = self.query_one("#chat", VerticalScroll)
         await chat.remove_children()
         await chat.mount(Static(Text("new conversation", style="#5f7466"), id="chat-empty"))
+
+    # ------------------------------------------------------------------ solve tab
+
+    def _setup_solve(self) -> None:
+        h = Text()
+        h.append(" ⚔ solve a challenge ", style=f"bold #0b0f0c on {ACCENT}")
+        h.append(f"  {self.asker.model}", style="#8a9a8f")
+        h.append("  · routes to a category specialist, searches the vault, runs a shell in the workdir",
+                 style="#5f7466")
+        self.query_one("#solve-head", Static).update(h)
+        self.query_one("#solve-empty", Static).update(Text.from_markup(
+            "[#5f7466]Name the challenge, point the workdir at its files, paste the prompt, and press Enter.\n"
+            "The agent picks a category, pulls writeups from the vault, and works the challenge with a "
+            "bounded shell. [b]The shell runs commands on this machine in the workdir.[/][/]"
+        ))
+        self._solve_status = ""
+        self._solve_busy = False
+
+    def _make_solver(self, ch: Challenge) -> Solver:
+        return Solver(self.vault, ch, model=self.asker.model)
+
+    @on(Input.Submitted, "#solve-desc")
+    async def _solve(self, event: Input.Submitted) -> None:
+        desc = event.value.strip()
+        if not desc or self._solve_busy:
+            return
+        name = self.query_one("#solve-name", Input).value.strip() or "challenge"
+        cat = self.query_one("#solve-cat", Input).value.strip().lower() or None
+        workdir = self.query_one("#solve-workdir", Input).value.strip() or None
+        ch = Challenge(name=name, category=cat, description=desc,
+                       workdir=Path(workdir) if workdir else None)
+        log = self.query_one("#solve-log", VerticalScroll)
+        empty = self.query("#solve-empty")
+        if empty:
+            await empty.remove()
+        await log.remove_children()
+        head = Text.assemble(("⚔ ", f"bold {ACCENT}"), (name, "bold"))
+        await log.mount(Static(head, classes="user-msg"))
+        self.run_solve(ch)
+
+    @work(exclusive=True, group="solve")
+    async def run_solve(self, ch: Challenge) -> None:
+        log = self.query_one("#solve-log", VerticalScroll)
+        self._solve_busy = True
+        self._solve_status = "routing"
+        solver = self._make_solver(ch)
+        await log.mount(Static(Text(f"  category: {solver.result.category}", style="#5f7466"), classes="tool-msg"))
+        state = {"md": None}
+
+        async def on_text(s: str) -> None:
+            if state["md"] is None:
+                state["md"] = Markdown(classes="bot-msg", open_links=False)
+                await log.mount(state["md"])
+            self._solve_status = "writing"
+            await state["md"].append(s)
+            log.scroll_end(animate=False)
+
+        async def on_tool(name: str, args: dict) -> None:
+            state["md"] = None
+            arg = args.get("cmd") or args.get("query") or args.get("flag") or args.get("reason") \
+                or args.get("technique") or (f"#{args['id']}" if "id" in args else "")
+            line = Text("  ⟶ ", style=AMBER)
+            line.append(name, style=f"bold {AMBER}")
+            line.append(f" {str(arg)[:120]}", style="#b8c4bb")
+            await log.mount(Static(line, classes="tool-msg"))
+            self._solve_status = f"{name} {str(arg)[:40]}"
+            log.scroll_end(animate=False)
+
+        async def on_status(s: str) -> None:
+            self._solve_status = s
+
+        try:
+            result = await solver.solve(Callbacks(text=on_text, tool=on_tool, status=on_status))
+            ok = result.solved
+            msg = (f"✓ solved ({result.steps} steps): {result.flag}" if ok
+                   else f"✗ not solved ({result.stopped_reason}, {result.steps} steps)")
+            await log.mount(Static(Text(f"  {msg}", style=f"bold {ACCENT}" if ok else "#ff5f6d"),
+                                   classes="tool-msg"))
+        except Exception as e:
+            await log.mount(Static(Text(f"  ✗ {credentials_hint(e)}", style="#ff5f6d"), classes="tool-msg"))
+        finally:
+            self._solve_busy = False
+            self.query_one("#solve-status", Static).update("")
+            log.scroll_end(animate=False)
 
 
 def run(index: str, vault_dir: str, runs_dir: str, model: str | None, effort: str | None) -> int:

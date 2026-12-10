@@ -111,6 +111,74 @@ class Callbacks:
     status: Callable[[str], Awaitable[None]]
 
 
+async def drive(client, *, model, effort, system, tools, messages, dispatch, cb,
+                max_rounds, fallbacks="default", json_retry_limit=2):
+    """Stream one tool-use conversation in place on `messages`.
+
+    `dispatch(name, args) -> (text, is_error, stop)` runs a tool and says whether the
+    loop should stop (e.g. a flag was accepted). Shared by the Ask pane and the solver.
+    Returns the final response. Validates nothing itself: eager tool streaming means
+    `args` can be a non-dict or truncated, so each dispatch must guard its own inputs.
+    """
+    json_retries = 0
+    rounds = 0
+    while True:
+        await cb.status("thinking")
+        try:
+            kw = dict(model=model, max_tokens=64000, system=system, tools=tools,
+                      messages=messages, output_config={"effort": effort},
+                      betas=["server-side-fallback-2026-07-01"])
+            if fallbacks:
+                kw["fallbacks"] = fallbacks
+            async with client.beta.messages.stream(**kw) as stream:
+                async for event in stream:
+                    if event.type == "text":
+                        await cb.text(event.text)
+                response = await stream.get_final_message()
+            json_retries = 0
+        except ValueError:
+            # tool input JSON the SDK could not parse at all: re-issue the turn, bounded
+            json_retries += 1
+            if json_retries > json_retry_limit:
+                raise
+            continue
+
+        for block in response.content:
+            if block.type == "fallback":
+                await cb.status(f"{block.from_.model} declined, {block.to.model} answered")
+
+        if response.stop_reason == "pause_turn":
+            messages.append({"role": "assistant", "content": response.content})
+            continue
+        messages.append({"role": "assistant", "content": response.content})
+        if response.stop_reason == "refusal":
+            cat = getattr(response.stop_details, "category", None) if response.stop_details else None
+            await cb.text(f"\n\n_The model declined this one{f' ({cat})' if cat else ''}. Try rephrasing._")
+            return response
+        tool_uses = [b for b in response.content if b.type == "tool_use"]
+        if not tool_uses:
+            return response
+        if response.stop_reason == "max_tokens":
+            await cb.text("\n\n_Stopped: the answer hit the token limit._")
+            return response
+        rounds += 1
+        results = []
+        stop = False
+        for b in tool_uses:
+            args = b.input if isinstance(b.input, dict) else {}
+            await cb.tool(b.name, args)
+            text, err, st = dispatch(b.name, b.input)
+            results.append({"type": "tool_result", "tool_use_id": b.id, "content": text, "is_error": err})
+            stop = stop or st
+        messages.append({"role": "user", "content": results})
+        if stop:
+            return response
+        if rounds == max_rounds:
+            messages.append({"role": "user", "content": "That's enough tool use. Finish with what you have."})
+        elif rounds >= max_rounds + 3:
+            return response
+
+
 class Asker:
     def __init__(self, vault: Vault, model: str = MODEL, effort: str = EFFORT):
         self.vault = vault
@@ -130,60 +198,14 @@ class Asker:
 
     async def ask(self, prompt: str, cb: Callbacks) -> None:
         self.messages.append({"role": "user", "content": prompt})
-        json_retries = 0
-        rounds = 0
-        while True:
-            await cb.status("thinking")
-            try:
-                async with self.client().beta.messages.stream(
-                    model=self.model,
-                    max_tokens=64000,
-                    system=SYSTEM,
-                    tools=TOOLS,
-                    messages=self.messages,
-                    output_config={"effort": self.effort},
-                    betas=["server-side-fallback-2026-07-01"],
-                    fallbacks="default",
-                ) as stream:
-                    async for event in stream:
-                        if event.type == "text":
-                            await cb.text(event.text)
-                    response = await stream.get_final_message()
-                json_retries = 0
-            except ValueError:
-                # tool input JSON the SDK could not parse at all: re-issue the turn, bounded
-                json_retries += 1
-                if json_retries > 2:
-                    raise
-                continue
 
-            for block in response.content:
-                if block.type == "fallback":
-                    await cb.status(f"{block.from_.model} declined, {block.to.model} answered")
+        def dispatch(name, args):
+            text, err = run_tool(self.vault, name, args)
+            return text, err, False
 
-            if response.stop_reason == "pause_turn":
-                self.messages.append({"role": "assistant", "content": response.content})
-                continue
-            self.messages.append({"role": "assistant", "content": response.content})
-            if response.stop_reason == "refusal":
-                cat = getattr(response.stop_details, "category", None) if response.stop_details else None
-                await cb.text(f"\n\n_The model declined this one{f' ({cat})' if cat else ''}. Try rephrasing._")
-                return
-            tool_uses = [b for b in response.content if b.type == "tool_use"]
-            if not tool_uses:
-                return
-            if response.stop_reason == "max_tokens":
-                await cb.text("\n\n_Stopped: the answer hit the token limit._")
-                return
-            rounds += 1
-            results = []
-            for b in tool_uses:
-                await cb.tool(b.name, b.input if isinstance(b.input, dict) else {})
-                out, err = run_tool(self.vault, b.name, b.input)
-                results.append({"type": "tool_result", "tool_use_id": b.id, "content": out, "is_error": err})
-            self.messages.append({"role": "user", "content": results})
-            if rounds >= MAX_TOOL_ROUNDS:
-                self.messages.append({"role": "user", "content": "That's enough searching. Answer with what you have."})
+        await drive(self.client(), model=self.model, effort=self.effort, system=SYSTEM,
+                    tools=TOOLS, messages=self.messages, dispatch=dispatch, cb=cb,
+                    max_rounds=MAX_TOOL_ROUNDS, fallbacks="default")
 
 
 def credentials_hint(exc: Exception) -> str:

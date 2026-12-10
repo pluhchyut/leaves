@@ -4,7 +4,8 @@
   leaves search "rsa small exponent" --index index/vault.sqlite --category crypto
   leaves eval ...                                             (see leaves/eval/run.py)
   leaves key enroll|test|status|forget                       (hardware key gate, see leaves/keygate.py)
-  leaves ui                                                  (terminal UI: vault, techniques, evals, ask Claude)
+  leaves ui                                                  (terminal UI: vault, techniques, evals, ask, solve)
+  leaves solve path/to/challenge/                            (route + vault + sandboxed shell; see docs/solve.md)
 
 Every command except `key` needs a tap of the enrolled FIDO2 key. LEAVES_NO_KEY=1 or CI skips it.
 """
@@ -32,6 +33,8 @@ def main(argv=None):
     s.add_argument("--k", type=int, default=5)
     s.add_argument("--read", type=int)
     sub.add_parser("eval", help="run the benchmark harness (pass --help after eval)", add_help=False)
+    sub.add_parser("solve", help="solve a CTF challenge with the category-routed agent (pass --help after solve)",
+                   add_help=False)
     u = sub.add_parser("ui", help="terminal UI over the vault, eval runs and an AI that searches them")
     u.add_argument("--index", default="index/vault.sqlite")
     u.add_argument("--vault", default="vault", help="vault folder (technique notes; fallback index source)")
@@ -60,6 +63,13 @@ def main(argv=None):
     if args.cmd == "eval":
         from .eval.run import main as eval_main
         return eval_main(rest)
+    if args.cmd == "solve":
+        try:
+            from .tui.solver import cli_main as solve_main
+        except ImportError as e:
+            print(f"leaves solve needs the anthropic SDK: pip install -e '.[ui]' ({e})", file=sys.stderr)
+            return 1
+        return solve_main(rest)
     if rest:
         ap.error(f"unrecognized arguments: {' '.join(rest)}")
     if args.cmd == "build-index":

@@ -30,6 +30,7 @@ gate is bypassed.
 | `2` | techniques | every technique note and every technique referenced by a writeup, with the writeups that use it. `enter` on a writeup opens it. |
 | `3` | evals | every `runs/<name>/results.jsonl`: solve rate per condition, by category, per episode, and the `leaves.eval.report` summary. |
 | `4` | ask | chat with Claude. It has two tools, `vault_search` and `read_note`, and cites notes as `[#id]`. |
+| `5` | solve | point the agent at a challenge and let it work it end to end (see [`solve.md`](solve.md)). |
 
 Other keys: `/` search, `o` open the note's source URL, `c` copy the note's solve
 script, `a` ask Claude about the selected writeup, `ctrl+l` new chat, `q` quit.
@@ -41,3 +42,12 @@ Uses `claude-opus-5-5` at effort `medium` (override with `--model`/`--effort` or
 come from `ant auth login` or `ANTHROPIC_API_KEY`. The notes Claude chooses to
 read are sent to the Anthropic API as tool results; nothing else leaves the
 machine.
+
+## Solve tab
+
+The `5 solve` tab turns the Ask pane's chat into an agent that actually works a
+challenge: it routes to a category specialist, searches the vault for similar
+writeups, runs a bounded shell in the challenge's workdir, and submits a flag
+through a validation gate. Fill in the name, a workdir, and the prompt, then
+`enter`. The same thing runs headless as `leaves solve` — see [`solve.md`](solve.md)
+for the design, the tools, the CLI, and the shell's safety bounds.
