@@ -513,3 +513,42 @@ def test_app_solve_tab(vault, monkeypatch):
             assert "pwn" in kids and "flag{done}" in kids
 
     asyncio.run(go())
+
+
+def test_ensure_note_patches_frontmatter(tmp_path):
+    from leaves.tui import solver as S
+    ch = S.Challenge(name="Tiny e", category="crypto", host="h", port=1)
+    res = S.Result(category="crypto", solved=True, flag="flag{x}")
+    # body with no frontmatter -> synthesized, unverified added, h1 added
+    note = S._ensure_note("## Key idea\ncube root", ch, res)
+    assert note.startswith("---\n") and "challenge: Tiny e" in note and "category: crypto" in note
+    assert "[!warning] Unverified" in note and "solved-by-leaves" in note and "# Tiny e" in note
+    # body with its own frontmatter -> kept, tag appended, source filled
+    given = '---\nchallenge: "Tiny e"\ncategory: crypto\ntags: [rsa]\n---\n\n## Key idea\nx'
+    note2 = S._ensure_note(given, ch, res)
+    assert "rsa" in note2 and "solved-by-leaves" in note2 and "h:1" in note2
+
+
+def test_solver_writeup_and_save(vault, tmp_path):
+    from leaves.tui import solver as S
+    from leaves.tui.data import parse_note as _pn  # noqa
+    ch = S.Challenge(name="Win Jump", category="pwn", description="overflow")
+    s = S.Solver(vault, ch)
+    s.result.solved = True
+    s.result.flag = "flag{pwned}"
+    note_md = ('---\nchallenge: "Win Jump"\ncategory: pwn\ntechniques: [ret2win]\ntools: [pwntools]\n---\n\n'
+               "## Key idea\nOverflow to win().\n\n## Solve script\n```python\nprint('pwn')\n```")
+    client = _FakeClient([_FakeStream([note_md], _msg("end_turn", SimpleNamespace(type="text", text=note_md)))])
+    s._client = client
+    body = asyncio.run(s.writeup())
+    assert "Key idea" in body
+    # the writeup turn carries no tools and the writeup system prompt
+    call = client.calls[0]
+    assert call["tools"] == [] and "writeup" in call["system"].lower()
+    out = S.save_writeup(tmp_path, ch, s.result, body)
+    assert out == tmp_path / "Writeups" / "pwn" / "win-jump.md" and out.is_file()
+    from leaves.notes import parse_note
+    n = parse_note(out, tmp_path)
+    assert n.challenge == "Win Jump" and n.category == "pwn"
+    assert "ret2win" in n.tags and "solved-by-leaves" in n.tags
+    assert "[!warning] Unverified" in out.read_text()

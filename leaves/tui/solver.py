@@ -23,11 +23,12 @@ import os
 import re
 import subprocess
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Callable, Optional
 
 from . import agent
-from .data import Vault
+from .data import Vault, slugify
 
 MODEL = agent.MODEL
 EFFORT = os.environ.get("LEAVES_EFFORT", "high")  # solving wants more than the Ask pane's medium
@@ -311,6 +312,108 @@ class Solver:
             self.result.stopped_reason = "limit"
         return self.result
 
+    async def writeup(self, cb: Optional[agent.Callbacks] = None) -> str:
+        """After a solve, have the model turn the transcript into a vault writeup note.
+
+        One tool-free turn over the existing conversation, so it writes up what it
+        actually did. Returns the note body; `save_writeup` wraps it for the vault.
+        """
+        buf: list[str] = []
+
+        async def on_text(s):
+            buf.append(s)
+            if cb:
+                await cb.text(s)
+
+        async def noop(*_a):
+            pass
+
+        msgs = list(self.messages) + [{"role": "user", "content": WRITEUP_PROMPT}]
+        await agent.drive(self.client(), model=self.model, effort=self.effort, system=WRITEUP_SYSTEM,
+                          tools=[], messages=msgs, dispatch=lambda *_a: ("", False, True),
+                          cb=agent.Callbacks(text=on_text, tool=noop, status=(cb.status if cb else noop)),
+                          max_rounds=1, fallbacks="default")
+        return "".join(buf).strip()
+
+
+# --------------------------------------------------------------------- writeups
+
+WRITEUP_SYSTEM = (
+    "You are writing a CTF writeup for a private vault of solve notes, from a solve you just did. "
+    "Write only what you actually found and ran — no filler, no 'you could also'. The vault's reader "
+    "is a CTF-solving agent looking for the method, so lead with the idea and show the working exploit."
+)
+
+WRITEUP_PROMPT = (
+    "Write the vault note for this challenge now, as Markdown with YAML frontmatter, exactly this shape:\n\n"
+    "---\n"
+    'challenge: "<name>"\n'
+    'ctf: "<event, if known, else omit>"\n'
+    "year: <year or omit>\n"
+    "category: <crypto|pwn|web|rev|forensics|misc>\n"
+    "difficulty: <easy|medium|hard, your estimate>\n"
+    "techniques: [<slugs, e.g. ret2libc, small-e-rsa>]\n"
+    "tools: [<tools you used>]\n"
+    "tags: [solved-by-leaves]\n"
+    "---\n\n"
+    "> [!warning] Unverified\n"
+    "> Auto-generated from an agent solve; confirm before trusting.\n\n"
+    "## Key idea\n<one or two sentences: the bug and the path to the flag>\n\n"
+    "## Steps\n<the numbered path you took, with the key commands>\n\n"
+    "## Solve script\n```python\n<the exploit/solve script you used, or the exact commands>\n```\n\n"
+    "Output only the note, starting at the frontmatter."
+)
+
+_UNVERIFIED = "> [!warning] Unverified\n> Auto-generated from an agent solve; confirm before trusting."
+
+
+def save_writeup(vault_dir, challenge: "Challenge", result: "Result", body: str) -> Path:
+    """Write a solved challenge's note into <vault_dir>/Writeups/<category>/<slug>.md.
+
+    Patches the frontmatter so the vault's required keys are always present and the note is
+    always marked unverified, whatever the model emitted.
+    """
+    note = _ensure_note(body, challenge, result)
+    slug = slugify(challenge.name) or "challenge"
+    out = Path(vault_dir) / "Writeups" / result.category / f"{slug}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(note, encoding="utf-8")
+    return out
+
+
+def _ensure_note(body: str, challenge: "Challenge", result: "Result") -> str:
+    """Guarantee frontmatter with challenge+category and an Unverified callout."""
+    import yaml
+
+    body = (body or "").strip()
+    m = re.match(r"\A---\s*\n(.*?)\n---\s*\n?", body, re.DOTALL)
+    meta, rest = {}, body
+    if m:
+        try:
+            meta = yaml.safe_load(m.group(1)) or {}
+            if not isinstance(meta, dict):
+                meta = {}
+        except yaml.YAMLError:
+            meta = {}
+        rest = body[m.end():]
+    meta.setdefault("challenge", challenge.name)
+    meta.setdefault("category", result.category)
+    if challenge.host and challenge.port:
+        meta.setdefault("source_url", f"{challenge.host}:{challenge.port}")
+    tags = meta.get("tags") or []
+    if isinstance(tags, str):
+        tags = [tags]
+    if "solved-by-leaves" not in tags:
+        tags = tags + ["solved-by-leaves"]
+    meta["tags"] = tags
+    meta.setdefault("solved_at", datetime.now().strftime("%Y-%m-%d"))
+    fm = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip()
+    if _UNVERIFIED not in rest:
+        rest = f"{_UNVERIFIED}\n\n{rest.lstrip()}"
+    if not re.search(r"^#\s", rest, re.M):
+        rest = f"# {challenge.name}\n\n{rest}"
+    return f"---\n{fm}\n---\n\n{rest.strip()}\n"
+
 
 # --------------------------------------------------------------------- headless CLI
 
@@ -355,6 +458,9 @@ def cli_main(argv) -> int:
     ap.add_argument("--effort", default=EFFORT, choices=["low", "medium", "high", "xhigh", "max"])
     ap.add_argument("--max-steps", type=int, default=MAX_STEPS)
     ap.add_argument("--no-shell", action="store_true", help="disable the run shell (reason from files + vault only)")
+    ap.add_argument("--save-writeups", action="store_true",
+                    help="on a solve, write the steps back into the vault as a writeup note")
+    ap.add_argument("--writeups-dir", help="where to save writeups (default: the --vault folder)")
     args = ap.parse_args(argv)
 
     workdir = Path(args.workdir) if args.workdir else None
@@ -392,12 +498,26 @@ def cli_main(argv) -> int:
                     allow_shell=not args.no_shell, max_steps=args.max_steps)
     print(f"solving: {challenge.name}  [{solver.result.category}]"
           f"{'  (no shell)' if args.no_shell else ''}\n", flush=True)
+    save_dir = (args.writeups_dir or args.vault) if args.save_writeups else None
+
+    async def go():
+        cb = _console_callbacks()
+        result = await solver.solve(cb)
+        path = None
+        if result.solved and save_dir:
+            print("\n\nwriting up the solve ...", flush=True)
+            body = await solver.writeup()
+            path = save_writeup(save_dir, challenge, result, body)
+        return result, path
+
     try:
-        result = asyncio.run(solver.solve(_console_callbacks()))
+        result, path = asyncio.run(go())
     except Exception as e:
         print(f"\n\n✗ {agent.credentials_hint(e)}", flush=True)
         return 1
     print(f"\n\n{'✓ solved' if result.solved else '✗ not solved'} "
           f"({result.stopped_reason}, {result.steps} steps)"
           f"{': ' + result.flag if result.flag else ''}", flush=True)
+    if path:
+        print(f"writeup saved: {path}", flush=True)
     return 0 if result.solved else 1

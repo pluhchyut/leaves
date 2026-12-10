@@ -68,6 +68,25 @@ So:
   or container for untrusted binaries — the bounds limit runaway commands, not a
   deliberately hostile one.
 
+## Saving solves back into the vault
+
+The vault exists to feed the solver, and a solve is new knowledge, so `solve` can
+close the loop:
+
+```bash
+leaves solve chall/ --save-writeups            # on a solve, write a note into vault/Writeups/
+leaves solve chall/ --save-writeups --writeups-dir ~/leaves/vault
+```
+
+After a flag is accepted, the agent turns its own transcript into a vault note —
+frontmatter (challenge, category, techniques, tools), `## Key idea`, `## Steps`, and
+the `## Solve script` it actually ran — saved to
+`<vault>/Writeups/<category>/<slug>.md`. Every saved note is tagged
+`solved-by-leaves` and carries an **Unverified** callout: it was machine-generated
+and should be confirmed before it is trusted, exactly like a scraped writeup. The
+frontmatter's required keys and that callout are enforced whatever the model emits.
+Re-indexing the vault then makes the new note searchable for the next solve.
+
 ## Models
 
 `claude-opus-5-5` by default (override with `--model`), effort `high` (`--effort`,
