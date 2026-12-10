@@ -234,6 +234,7 @@ class Solver:
         self.result = Result(category=route(challenge.description, challenge.category))
         self._client = None
         self._browser = browser
+        self._own_browser = browser is None  # don't close a browser handed in (e.g. a shared, logged-in one)
         self.messages: list = []
 
     def browser(self) -> "browser_mod.BrowserBackend":
@@ -244,7 +245,7 @@ class Solver:
         return self._browser
 
     def close(self) -> None:
-        if self._browser is not None:
+        if self._browser is not None and self._own_browser:
             try:
                 self._browser.close()
             except Exception:

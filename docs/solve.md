@@ -102,3 +102,29 @@ or `LEAVES_EFFORT`), server-side refusal fallback on. Credentials come from
 `ant auth login` or `ANTHROPIC_API_KEY`. Nothing leaves the machine except the
 prompt, the vault notes the agent reads, and the command output it chooses to send
 back as tool results.
+
+## Running a whole CTF unattended (`leaves run-ctf`)
+
+The end-to-end flow — one link, a username, and a password, and it solves the whole CTF:
+
+```bash
+pip install -e '.[ui,key,browser]'
+leaves run-ctf https://yourctf.example/ --user ash --save-writeups
+#   password via --password, or set LEAVES_CTF_PASSWORD to keep it out of shell history
+```
+
+What it does:
+
+1. **Logs in** — deterministic form fill in the local browser. The password stays in the
+   browser and is never sent to the model. If the login form isn't recognised it stops and
+   says so rather than guessing.
+2. **Enumerates the challenges adaptively** — a recon agent browses the portal and reports
+   the list (name, category, description, URL). This is agentic, not a per-platform scraper,
+   because CTF platforms differ and the target changes.
+3. **Solves each** with the full solver (shell + the shared, logged-in browser + the vault),
+   capped at `--max-challenges`.
+4. **Saves each solve** back into the vault as a writeup (`--save-writeups`), closing the loop.
+
+Results are written to `<out>/results.jsonl` in the same shape as an eval run, so a campaign
+shows up in the TUI's **Evals** tab next to benchmark runs. Every run of the model costs API
+tokens, and an unattended campaign runs many solves — start with a small `--max-challenges`.

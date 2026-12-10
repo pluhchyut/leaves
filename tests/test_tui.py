@@ -567,6 +567,10 @@ class _FakeBrowser:
             return "refused: out of scope"
         return "ok"
 
+    def login(self, url, username, password):
+        self.login_args = (url, username, password)
+        return "submitted login.\n[dashboard]"
+
     def close(self):
         self.closed = True
 
@@ -607,3 +611,91 @@ def test_solver_browse_tool_and_dispatch(vault, tmp_path):
     s2 = S.Solver(vault, ch)
     assert "browse" not in [t["name"] for t in s2.tools()]
     assert s2._dispatch("browse", {"action": "read"})[1]
+
+
+# ------------------------------------------------------------------ campaign
+
+
+def _tu(name, _id, inp):
+    return SimpleNamespace(type="tool_use", id=_id, name=name, input=inp)
+
+
+def test_enumerate_challenges(vault):
+    from leaves.tui import campaign as C
+    fb = _FakeBrowser()
+    browse = _tu("browse", "b1", {"action": "goto", "url": "https://ctf.example/challenges"})
+    report = _tu("report_challenges", "r1", {"challenges": [
+        {"name": "Tiny e", "category": "crypto", "description": "rsa e=3", "url": "https://ctf.example/c/1"},
+        {"name": "Babystack", "category": "pwn", "description": "overflow"},
+    ]})
+    client = _FakeClient([
+        _FakeStream([], _msg("tool_use", browse)),
+        _FakeStream([], _msg("tool_use", report)),
+    ])
+    refs = asyncio.run(C.enumerate_challenges(client, fb, "https://ctf.example/challenges"))
+    assert [r.name for r in refs] == ["Tiny e", "Babystack"]
+    assert refs[0].category == "crypto" and refs[0].url.endswith("/c/1")
+    assert fb.calls[0][0] == "goto"
+
+
+def test_campaign_run_end_to_end(vault, tmp_path):
+    from leaves.tui import campaign as C
+    from leaves.tui import solver as S
+    fb = _FakeBrowser()
+    report = _tu("report_challenges", "r1", {"challenges": [
+        {"name": "Win Jump", "category": "pwn", "description": "overflow", "url": "https://ctf.example/c/1"},
+        {"name": "Maze", "category": "rev", "description": "vm"},
+    ]})
+    client = _FakeClient([_FakeStream([], _msg("tool_use", report))])
+
+    made = []
+
+    class FakeSolver:
+        def __init__(self, ch):
+            self.challenge = ch
+            self.result = S.Result(category=ch.category or "misc")
+            made.append(ch.name)
+
+        async def solve(self, cb):
+            if self.challenge.name == "Win Jump":
+                self.result.solved = True
+                self.result.flag = "flag{win}"
+                self.result.steps = 3
+                self.result.stopped_reason = "flag"
+            else:
+                self.result.stopped_reason = "gave_up"
+            return self.result
+
+        async def writeup(self, cb=None):
+            return '---\nchallenge: "Win Jump"\ncategory: pwn\n---\n\n## Key idea\npwned'
+
+    camp = C.Campaign(vault, "https://ctf.example/", "ash", "pw-secret-123",
+                      out_dir=tmp_path / "run", save_writeups_dir=tmp_path / "vault",
+                      browser=fb, solver_factory=lambda ch: FakeSolver(ch))
+    camp._client = client
+    result = asyncio.run(camp.run())
+
+    assert fb.login_args == ("https://ctf.example/", "ash", "pw-secret-123")
+    assert result.enumerated == 2 and result.solved == 1 and made == ["Win Jump", "Maze"]
+    # results.jsonl written in the eval Run shape
+    rows = [__import__("json").loads(l) for l in (tmp_path / "run" / "results.jsonl").read_text().splitlines()]
+    assert len(rows) == 2 and rows[0]["condition"] == "campaign" and rows[0]["solved"] is True
+    # writeup saved for the solve
+    assert (tmp_path / "vault" / "Writeups" / "pwn" / "win-jump.md").is_file()
+    # the password never went to the model
+    blob = __import__("json").dumps([{k: str(v) for k, v in c.items()} for c in client.calls])
+    assert "pw-secret-123" not in blob
+    assert fb.closed
+
+
+def test_campaign_login_failure_stops(vault, tmp_path):
+    from leaves.tui import campaign as C
+
+    class BadLogin(_FakeBrowser):
+        def login(self, url, username, password):
+            return "login form not found (user=False, pass=False); the page may use a different form"
+
+    camp = C.Campaign(vault, "https://ctf.example/", "ash", "pw", browser=BadLogin())
+    camp._client = _FakeClient([])
+    result = asyncio.run(camp.run())
+    assert result.enumerated == 0 and "login failed" in result.note

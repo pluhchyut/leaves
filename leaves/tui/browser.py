@@ -32,7 +32,17 @@ class BrowserBackend(Protocol):
     def act(self, action: str, *, url: Optional[str] = None, selector: Optional[str] = None,
             text: Optional[str] = None) -> str: ...
 
+    def login(self, url: str, username: str, password: str) -> str: ...
+
     def close(self) -> None: ...
+
+
+# common login-form field selectors, tried in order
+_USER_SEL = ("input[name=name]", "input[name=username]", "input[name=user]", "input[name=email]",
+             "input[type=email]", "#username", "#name", "#email", "#user")
+_PASS_SEL = ("input[name=password]", "input[type=password]", "#password", "#pass")
+_SUBMIT_SEL = ("button[type=submit]", "input[type=submit]", "button[name=_submit]",
+               "button:has-text('Log in')", "button:has-text('Login')", "button:has-text('Sign in')")
 
 
 def _host(url: Optional[str]) -> str:
@@ -152,6 +162,47 @@ class PlaywrightBrowser:
             return f"[browser timed out on {action}]"
         except Exception as e:
             return f"[browser error on {action}: {type(e).__name__}: {e}]"
+
+    def login(self, url: str, username: str, password: str) -> str:
+        """Deterministic login: fill the first matching username/password fields and submit.
+
+        The password is typed in the browser worker thread and never returned or sent to the
+        model. Returns a short status plus the resulting page text so the caller can confirm.
+        """
+        def op(page):
+            if url and not self._in_scope(url):
+                return f"refused: {_host(url)} is out of scope"
+            if url:
+                page.goto(url, timeout=NAV_TIMEOUT, wait_until="domcontentloaded")
+            filled_user = filled_pass = False
+            for sel in _USER_SEL:
+                if page.query_selector(sel):
+                    page.fill(sel, username, timeout=ACT_TIMEOUT)
+                    filled_user = True
+                    break
+            for sel in _PASS_SEL:
+                if page.query_selector(sel):
+                    page.fill(sel, password, timeout=ACT_TIMEOUT)
+                    filled_pass = True
+                    break
+            if not (filled_user and filled_pass):
+                return (f"login form not found (user={filled_user}, pass={filled_pass}); "
+                        "the page may use a different form — report and stop")
+            clicked = False
+            for sel in _SUBMIT_SEL:
+                if page.query_selector(sel):
+                    page.click(sel, timeout=ACT_TIMEOUT)
+                    clicked = True
+                    break
+            if not clicked:
+                page.keyboard.press("Enter")
+            page.wait_for_load_state("domcontentloaded", timeout=NAV_TIMEOUT)
+            return "submitted login.\n" + self._page_text(page)
+
+        try:
+            return self._call(op)
+        except Exception as e:
+            return f"[login error: {type(e).__name__}: {e}]"
 
     def close(self) -> None:
         if self._thread is not None:

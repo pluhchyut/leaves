@@ -35,6 +35,8 @@ def main(argv=None):
     sub.add_parser("eval", help="run the benchmark harness (pass --help after eval)", add_help=False)
     sub.add_parser("solve", help="solve a CTF challenge with the category-routed agent (pass --help after solve)",
                    add_help=False)
+    sub.add_parser("run-ctf", help="log into a CTF and solve every challenge unattended (pass --help after)",
+                   add_help=False)
     u = sub.add_parser("ui", help="terminal UI over the vault, eval runs and an AI that searches them")
     u.add_argument("--index", default="index/vault.sqlite")
     u.add_argument("--vault", default="vault", help="vault folder (technique notes; fallback index source)")
@@ -70,6 +72,13 @@ def main(argv=None):
             print(f"leaves solve needs the anthropic SDK: pip install -e '.[ui]' ({e})", file=sys.stderr)
             return 1
         return solve_main(rest)
+    if args.cmd == "run-ctf":
+        try:
+            from .tui.campaign import cli_main as campaign_main
+        except ImportError as e:
+            print(f"leaves run-ctf needs the ui+browser extras: pip install -e '.[ui,browser]' ({e})", file=sys.stderr)
+            return 1
+        return campaign_main(rest)
     if rest:
         ap.error(f"unrecognized arguments: {' '.join(rest)}")
     if args.cmd == "build-index":
