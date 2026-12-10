@@ -1,7 +1,11 @@
 __pycache__/
 *.pyc
-.pytest_cache/
+*.egg-info/
 .venv/
+.pytest_cache/
+.env
+runs/
+third_party/
 # local crawl state and raw page cache (raw writeups are the authors' copyright; keep them out of git)
 state/
 cache/
