@@ -552,3 +552,58 @@ def test_solver_writeup_and_save(vault, tmp_path):
     assert n.challenge == "Win Jump" and n.category == "pwn"
     assert "ret2win" in n.tags and "solved-by-leaves" in n.tags
     assert "[!warning] Unverified" in out.read_text()
+
+
+class _FakeBrowser:
+    def __init__(self):
+        self.calls = []
+        self.closed = False
+
+    def act(self, action, url=None, selector=None, text=None):
+        self.calls.append((action, url, selector, text))
+        if action == "goto":
+            return f"[{url}] page text"
+        if action == "refuseme":
+            return "refused: out of scope"
+        return "ok"
+
+    def close(self):
+        self.closed = True
+
+
+def test_run_browse_validation():
+    from leaves.tui import browser as B
+    fb = _FakeBrowser()
+    out, err = B.run_browse(fb, {"action": "goto", "url": "https://ctf.example/x"})
+    assert not err and "page text" in out and fb.calls[0][0] == "goto"
+    assert B.run_browse(fb, {"action": "nope"})[1]          # bad action
+    assert B.run_browse(fb, "not a dict")[1]
+    # a refused navigation is surfaced as an error result
+    fb2 = _FakeBrowser()
+    assert B.run_browse(fb2, {"action": "goto", "url": "https://evil/x"}) is not None
+
+
+def test_browser_scope_hosts():
+    from leaves.tui.browser import PlaywrightBrowser, _host
+    b = PlaywrightBrowser(allowed_hosts=["ctf.example", None, ""])
+    assert b._in_scope("https://ctf.example/login") and not b._in_scope("https://evil.test/x")
+    assert _host("https://a.b/c") == "a.b" and _host(None) == ""
+    b2 = PlaywrightBrowser(allowed_hosts=[])      # no allow-list -> unscoped
+    assert b2._in_scope("https://anything/x")
+
+
+def test_solver_browse_tool_and_dispatch(vault, tmp_path):
+    from leaves.tui import solver as S
+    fb = _FakeBrowser()
+    ch = S.Challenge(name="webby", category="web", description="login portal", url="https://ctf.example/")
+    s = S.Solver(vault, ch, browser=fb)       # injecting a backend turns the tool on
+    assert s.allow_browser
+    names = [t["name"] for t in s.tools()]
+    assert "browse" in names
+    assert "browse" in s.system() and "ctf.example" in s.system()
+    out, err, stop = s._dispatch("browse", {"action": "goto", "url": "https://ctf.example/login"})
+    assert not err and not stop and "page text" in out and fb.calls[0][0] == "goto"
+    # browse disabled when no backend and allow_browser False
+    s2 = S.Solver(vault, ch)
+    assert "browse" not in [t["name"] for t in s2.tools()]
+    assert s2._dispatch("browse", {"action": "read"})[1]

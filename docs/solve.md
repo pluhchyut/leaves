@@ -49,6 +49,14 @@ The agent is given:
   challenge's `flag_format` (default `flag{…}`-style), must not read as a description
   of a method, and, when the challenge carries a known `flag`, must equal it.
   Otherwise the agent is told to keep working.
+- **`browse`** (with `--browser`) — a scoped headless browser for web challenges and
+  login portals: `goto`, `read`, `url`, `links`, `click`, `type`, `submit`. Backed by
+  Chromium via Playwright (`pip install 'leaves[browser]' && playwright install
+  chromium`). Navigation is **scope-enforced** — a `goto` to any host other than the
+  challenge/portal host is refused — so an unattended run can't wander off the target.
+  A desktop companion app isn't a reliable automation surface; this needs no screen and
+  runs headless. The backend is a protocol, so computer-use or another driver can be
+  swapped in. Point it with `--url` (or `url` in `challenge.json`).
 - **`give_up`** — a clean stop after real attempts, with a reason.
 
 The run ends when a flag is accepted, the agent gives up, the step cap is hit, or the

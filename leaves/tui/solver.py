@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from . import agent
+from . import browser as browser_mod
 from .data import Vault, slugify
 
 MODEL = agent.MODEL
@@ -110,6 +111,7 @@ class Challenge:
     workdir: Optional[Path] = None
     host: Optional[str] = None
     port: Optional[int] = None
+    url: Optional[str] = None            # web challenge / portal URL the browser may open
     flag: Optional[str] = None          # known flag, if any -> submit_flag verifies against it
     flag_format: str = DEFAULT_FLAG_RE  # regex the flag must match otherwise
 
@@ -125,6 +127,7 @@ class Challenge:
             workdir=workdir,
             host=host,
             port=int(port) if port else None,
+            url=(data.get("url") or None),
             flag=(data.get("flag") or None),
             flag_format=str(data.get("flag_format") or DEFAULT_FLAG_RE),
         )
@@ -215,20 +218,37 @@ def _run_shell(cmd: str, cwd: Path, timeout: int) -> tuple[str, int]:
 
 class Solver:
     def __init__(self, vault: Vault, challenge: Challenge, *, model: str = MODEL, effort: str = EFFORT,
-                 allow_shell: bool = True, max_steps: int = MAX_STEPS,
-                 runner: Optional[Callable[[str, Path, int], tuple[str, int]]] = None):
+                 allow_shell: bool = True, allow_browser: bool = False, max_steps: int = MAX_STEPS,
+                 runner: Optional[Callable[[str, Path, int], tuple[str, int]]] = None,
+                 browser: "Optional[browser_mod.BrowserBackend]" = None):
         self.vault = vault
         self.challenge = challenge
         self.model = model
         self.effort = effort
         self.allow_shell = allow_shell
+        self.allow_browser = allow_browser or browser is not None
         self.max_steps = max_steps
         self.runner = runner or _run_shell
         self.workdir = Path(challenge.workdir) if challenge.workdir else Path.cwd()
         self.flag_re = re.compile(challenge.flag_format)
         self.result = Result(category=route(challenge.description, challenge.category))
         self._client = None
+        self._browser = browser
         self.messages: list = []
+
+    def browser(self) -> "browser_mod.BrowserBackend":
+        if self._browser is None:
+            hosts = [self.challenge.host, browser_mod._host(self.challenge.url)]
+            self._browser = browser_mod.PlaywrightBrowser(
+                hosts, executable_path=os.environ.get("LEAVES_CHROME"))
+        return self._browser
+
+    def close(self) -> None:
+        if self._browser is not None:
+            try:
+                self._browser.close()
+            except Exception:
+                pass
 
     def client(self):
         if self._client is None:
@@ -238,6 +258,8 @@ class Solver:
 
     def tools(self) -> list:
         tools = list(TOOLS_BASE) + [SUBMIT_TOOL, GIVE_UP_TOOL]
+        if self.allow_browser:
+            tools.insert(0, browser_mod.BROWSE_TOOL)
         if self.allow_shell:
             tools.insert(0, RUN_TOOL)
         return tools
@@ -252,10 +274,15 @@ class Solver:
         shell = ("\nYou have a `run` shell scoped to the working directory."
                  if self.allow_shell else
                  "\nYou have NO shell in this run: reason from the files listed and the vault only.")
+        web = ""
+        if self.allow_browser:
+            u = f" Start at {c.url}." if c.url else ""
+            web = ("\nYou have a `browse` tool: a scoped headless browser for web pages and login "
+                   f"portals (goto/read/click/type/links).{u} Navigation is limited to the challenge host.")
         return (
             f"{PREAMBLE}\n\n{SPECIALIST[self.result.category]}\n\n"
             f"Challenge: {c.name}  (category: {self.result.category})\n"
-            f"Description: {c.description or '(none given)'}{where}{files}{shell}\n"
+            f"Description: {c.description or '(none given)'}{where}{files}{shell}{web}\n"
             f"The flag looks like {self.flag_re.pattern}. Search the vault before you guess."
         )
 
@@ -289,6 +316,11 @@ class Solver:
             t = max(1, min(t, RUN_TIMEOUT_CAP))
             out, code = self.runner(args["cmd"], self.workdir, t)
             return f"exit={code}\n{out}", False, False
+        if name == "browse":
+            if not self.allow_browser:
+                return "browser is disabled in this run", True, False
+            text, err = browser_mod.run_browse(self.browser(), args)
+            return text, err, False
         if name == "submit_flag":
             return self._check_flag(args.get("flag") if isinstance(args, dict) else None)
         if name == "give_up":
@@ -307,6 +339,8 @@ class Solver:
             if not self.result.stopped_reason:
                 self.result.stopped_reason = "error"
             raise
+        finally:
+            self.close()
         self.result.steps = sum(1 for m in self.messages if m["role"] == "assistant")
         if not self.result.stopped_reason:
             self.result.stopped_reason = "limit"
@@ -451,6 +485,9 @@ def cli_main(argv) -> int:
     ap.add_argument("--workdir", help="folder the shell runs in (default: the challenge folder, or cwd)")
     ap.add_argument("--host")
     ap.add_argument("--port", type=int)
+    ap.add_argument("--url", help="web challenge / portal URL the browser may open")
+    ap.add_argument("--browser", action="store_true",
+                    help="give the agent a scoped headless browser (needs the browser extra)")
     ap.add_argument("--flag", help="known flag, to self-verify the solve")
     ap.add_argument("--index", default="index/vault.sqlite")
     ap.add_argument("--vault", default="vault")
@@ -481,7 +518,7 @@ def cli_main(argv) -> int:
         ap.error("give a challenge.json path/folder, or --name with details")
 
     # flags override the file
-    for attr in ("category", "description", "host", "port", "flag"):
+    for attr in ("category", "description", "host", "port", "url", "flag"):
         v = getattr(args, attr)
         if v:
             setattr(challenge, attr, v)
@@ -495,9 +532,9 @@ def cli_main(argv) -> int:
         return 2
 
     solver = Solver(vault, challenge, model=args.model, effort=args.effort,
-                    allow_shell=not args.no_shell, max_steps=args.max_steps)
+                    allow_shell=not args.no_shell, allow_browser=args.browser, max_steps=args.max_steps)
     print(f"solving: {challenge.name}  [{solver.result.category}]"
-          f"{'  (no shell)' if args.no_shell else ''}\n", flush=True)
+          f"{'  (no shell)' if args.no_shell else ''}{'  (+browser)' if args.browser else ''}\n", flush=True)
     save_dir = (args.writeups_dir or args.vault) if args.save_writeups else None
 
     async def go():

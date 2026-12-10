@@ -13,7 +13,8 @@ dependencies = ["pyyaml>=6"]
 eval = ["anthropic>=2.18"]
 key = ["fido2>=2.0,<3"]
 ui = ["textual>=8,<9", "anthropic>=2.18"]
-dev = ["pytest>=8", "fido2>=2.0,<3", "textual>=8,<9", "anthropic>=2.18"]
+browser = ["playwright>=1.40"]
+dev = ["pytest>=8", "fido2>=2.0,<3", "textual>=8,<9", "anthropic>=2.18", "playwright>=1.40"]
 
 [project.scripts]
 leaves = "leaves.cli:main"
